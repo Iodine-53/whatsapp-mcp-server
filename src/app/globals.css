@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  /* White base: crisp cards on a soft off-white canvas. */
+  --color-canvas: #f8f7fc;
+  --color-panel: #ffffff;
+  --color-panel-soft: #f6f4fc;
+  --color-panel-raised: #ede9f8;
+  --color-line: #e4e1ef;
+  --color-line-strong: #d3cce6;
+  --color-ink: #111827;
+  --color-muted: #4b5563;
+  --color-faint: #6b7280;
+
+  /* Purple: the brand and every interactive surface. */
+  --color-brand: #7c3aed;
+  --color-brand-deep: #6d28d9;
+  --color-brand-bright: #a78bfa;
+  --color-brand-soft: #f3e8ff;
+  --color-brand-tint: #ede9fe;
+  --color-primary: #7c3aed;
+  --color-primary-hover: #6d28d9;
+
+  /* Chat bubbles: a crisp white inbound bubble, a soft purple outbound one. */
+  --color-bubble-in: #ffffff;
+  --color-bubble-out: #ede9fe;
+  --color-bubble-out-line: #ddd6fe;
+  --color-bubble-out-ink: #3b0764;
+
+  /* Green: WhatsApp brand, OK chips and delivery/read state. */
+  --color-green: #16a34a;
+  --color-green-deep: #15803d;
+  --color-green-soft: #dcfce7;
+  --color-amber: #b45309;
+  --color-amber-soft: #fef3c7;
+  --color-rose: #dc2626;
+  --color-rose-soft: #fee2e2;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-card: 18px;
+
+  --animate-fade-up: fade-up 0.35s ease-out both;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    /* Two restrained brand glows on white: purple from the left, green from the right. */
+    background-image:
+      radial-gradient(880px 460px at 8% -12%, rgba(124, 58, 237, 0.09), transparent 62%),
+      radial-gradient(680px 420px at 96% -4%, rgba(22, 163, 74, 0.07), transparent 58%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(124, 58, 237, 0.2);
+    color: #3b0764;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #bfb5d8;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .card {
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-line);
+    background: var(--color-panel);
+    box-shadow:
+      0 1px 2px rgba(17, 24, 39, 0.05),
+      0 14px 34px -24px rgba(76, 29, 149, 0.3);
+  }
+
+  .hairline {
+    background-image: linear-gradient(90deg, transparent, var(--color-line-strong), transparent);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
